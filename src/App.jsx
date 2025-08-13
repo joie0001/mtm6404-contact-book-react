@@ -1,34 +1,55 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import './App.css'
+// src/App.jsx
+import { NavLink, Routes, Route } from "react-router-dom";
+import ContactList from "./components/ContactList.jsx";
+import ContactDetails from "./components/ContactDetails.jsx";
+import AddContact from "./components/AddContact.jsx";
+import EditContact from "./components/EditContact.jsx";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
   return (
-    <div className="App">
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src="/vite.svg" className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://reactjs.org" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+    <div className="container">
+      <header>
+        <h1>Contact Book</h1>
+        <nav>
+          <NavLink to="/" end style={{ marginRight: "0.75rem" }}>
+            Contacts
+          </NavLink>
+          <NavLink to="/add">Add Contact</NavLink>
+        </nav>
+      </header>
+
+      <main>
+        <Routes>
+          {/* Start view: list + search (sorted by lastname) */}
+          <Route path="/" element={<ContactList />} />
+
+          {/* Details view for a single contact */}
+          <Route path="/contact/:id" element={<ContactDetails />} />
+
+          {/* Create a new contact, then navigate to details */}
+          <Route path="/add" element={<AddContact />} />
+
+          {/* Edit existing contact, then navigate back to details */}
+          <Route path="/edit/:id" element={<EditContact />} />
+
+          {/* Fallback (optional) */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
     </div>
-  )
+  );
 }
 
-export default App
+/**404 component to keep UX friendly */
+function NotFound() {
+  return (
+    <div className="card">
+      <h2>Page not found</h2>
+      <p>Try going back to the <NavLink to="/">contacts list</NavLink>.</p>
+    </div>
+  );
+}
+
+
+
